@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trackify</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- INTRO ANIMATION -->
+<div id="intro">Trackify</div>
+
+<!-- HEADER -->
+<header>
+  <h2>Trackify</h2>
+  <nav>
+    <button onclick="showPage('jobs')">Jobs</button>
+    <button onclick="showPage('resume')">Resume</button>
+  </nav>
+</header>
+
+<!-- JOB PAGE -->
+<div id="jobsPage" class="container">
+  <button class="add-btn" onclick="openModal()">+ Add Application</button>
+  <input 
+  type="text" 
+  id="searchInput" 
+  placeholder="Search by company..." 
+  onkeyup="searchJobs()"
+  />
+  <div id="jobList"></div>
+</div>
+
+<!-- RESUME PAGE -->
+<div id="resumePage" class="container hidden">
+  <button class="add-btn" onclick="addResume()">+ Add Resume</button>
+  <div id="resumeList"></div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="hidden">
+  <div class="modal-box">
+    <h3>Add Application</h3>
+
+    <input id="company" placeholder="Company"><br>
+    <input id="role" placeholder="Role"><br>
+
+    <select id="status">
+      <option>Applied</option>
+      <option>Interview</option>
+      <option>Offer</option>
+      <option>Accepted</option>
+    </select><br>
+
+    <input id="date" type="date"><br>
+    <input id="link" placeholder="Application Link"><br>
+
+    <button onclick="saveJob()">Save</button>
+    <button onclick="closeModal()">Cancel</button>
+  </div>
+  <div id="optionPopup" class="hidden popup">
+  <button onclick="handleEdit()">✏️ Edit</button>
+  <button onclick="handleDelete()">🗑 Delete</button>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
